@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Retour vers Pétale</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #FBF6F3; color: #3A2E39; display: flex; min-height: 100vh; margin: 0; align-items: center; justify-content: center; text-align: center; }
+  main { padding: 24px; max-width: 360px; }
+  .f { font-size: 48px; }
+  a.btn { display: inline-block; margin-top: 18px; padding: 14px 22px; border-radius: 16px; background: #E07A9B; color: #fff; font-weight: 700; text-decoration: none; }
+  p { color: #8E8089; }
+</style>
+</head>
+<body>
+<main>
+  <div class="f">🌸</div>
+  <h1>Connexion terminée</h1>
+  <p>Retour vers Pétale… Si rien ne se passe, touche le bouton.</p>
+  <a class="btn" id="go" href="#">Ouvrir Pétale</a>
+</main>
+<script>
+  // La banque renvoie ici avec ?code=…&state=… ; on transmet ces paramètres à l'appli Pétale.
+  var q = location.search || '';
+  var intent = 'intent://auth' + q + '#Intent;scheme=petale;package=fr.wombatman.petale;end';
+  document.getElementById('go').href = /Android/i.test(navigator.userAgent) ? intent : 'petale://auth' + q;
+  if (q) location.replace(document.getElementById('go').href);
+</script>
+</body>
+</html>
