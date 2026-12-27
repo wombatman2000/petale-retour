@@ -6,26 +6,53 @@
 <meta name="robots" content="noindex">
 <title>Retour vers Pétale</title>
 <style>
-  body { font-family: system-ui, sans-serif; background: #FBF6F3; color: #3A2E39; display: flex; min-height: 100vh; margin: 0; align-items: center; justify-content: center; text-align: center; }
-  main { padding: 24px; max-width: 360px; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #FBF6F3; color: #3A2E39; display: flex; min-height: 100vh; margin: 0; align-items: center; justify-content: center; text-align: center; }
+  main { padding: 24px; max-width: 380px; }
   .f { font-size: 48px; }
-  a.btn { display: inline-block; margin-top: 18px; padding: 14px 22px; border-radius: 16px; background: #E07A9B; color: #fff; font-weight: 700; text-decoration: none; }
+  .btn { display: inline-block; margin-top: 18px; padding: 14px 22px; border-radius: 16px; background: #E07A9B; color: #fff; font-weight: 700; text-decoration: none; border: 0; font-size: 16px; }
   p { color: #8E8089; }
+  .code { font-family: ui-monospace, Menlo, monospace; background: #fff; border-radius: 14px; padding: 14px; word-break: break-all; font-size: 15px; box-shadow: 0 2px 10px rgba(120,70,90,.08); user-select: all; -webkit-user-select: all; }
+  .hide { display: none; }
 </style>
 </head>
 <body>
 <main>
   <div class="f">🌸</div>
-  <h1>Connexion terminée</h1>
-  <p>Retour vers Pétale… Si rien ne se passe, touche le bouton.</p>
-  <a class="btn" id="go" href="#">Ouvrir Pétale</a>
+  <h1 id="title">Connexion terminée</h1>
+  <div id="android"><p>Retour vers Pétale… Si rien ne se passe, touche le bouton.</p><a class="btn" id="go" href="#">Ouvrir Pétale</a></div>
+  <div id="other" class="hide">
+    <p>Copie ce code, reviens dans Pétale et colle-le.</p>
+    <div class="code" id="code"></div>
+    <button class="btn" id="copy">Copier le code</button>
+  </div>
 </main>
 <script>
-  // La banque renvoie ici avec ?code=…&state=… ; on transmet ces paramètres à l'appli Pétale.
+  // La banque renvoie ici avec ?code=…&state=… ; on transmet ces paramètres à Pétale.
   var q = location.search || '';
-  var intent = 'intent://auth' + q + '#Intent;scheme=petale;package=fr.wombatman.petale;end';
-  document.getElementById('go').href = /Android/i.test(navigator.userAgent) ? intent : 'petale://auth' + q;
-  if (q) location.replace(document.getElementById('go').href);
+  var params = new URLSearchParams(q);
+  if (/Android/i.test(navigator.userAgent)) {
+    var intent = 'intent://auth' + q + '#Intent;scheme=petale;package=fr.wombatman.petale;end';
+    document.getElementById('go').href = intent;
+    if (q) location.replace(intent);
+  } else {
+    document.getElementById('android').className = 'hide';
+    document.getElementById('other').className = '';
+    if (params.get('error')) {
+      document.getElementById('title').textContent = 'Connexion annulée';
+      document.getElementById('other').innerHTML = '<p>La banque n’a pas autorisé l’accès. Recommence depuis Pétale.</p>';
+    } else if (params.get('code')) {
+      // Même navigateur que l'appli web : Pétale reprend le code toute seule.
+      try { localStorage.setItem('petale-bank-return', 'petale://auth' + q); } catch (e) {}
+      document.getElementById('code').textContent = params.get('code');
+      document.getElementById('copy').onclick = function () {
+        var b = this;
+        navigator.clipboard.writeText(params.get('code')).then(function () { b.textContent = 'Code copié ✓'; }, function () { b.textContent = 'Sélectionne le code et copie-le'; });
+      };
+    } else {
+      document.getElementById('title').textContent = 'Pétale';
+      document.getElementById('other').innerHTML = '<p>Page de retour après la connexion à la banque.</p>';
+    }
+  }
 </script>
 </body>
 </html>

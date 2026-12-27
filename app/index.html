@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Pétale</title>
+<meta name="theme-color" content="#FBF6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1B22" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pétale">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main id="view"></main>
+  <nav id="tabs">
+    <button class="tab" data-tab="home"><span class="i">🏠</span>Accueil</button>
+    <button class="tab" data-tab="ops"><span class="i">📒</span>Opérations</button>
+    <button class="fab" id="fab" aria-label="Ajouter">+</button>
+    <button class="tab" data-tab="plan"><span class="i">🗓️</span>Prévu</button>
+    <button class="tab" data-tab="stats"><span class="i">📊</span>Stats</button>
+  </nav>
+</div>
+<div id="sheet-layer"></div>
+<div id="toast"></div>
+<script src="web.js"></script>
+<script src="app.js"></script>
+<script src="bank.js"></script>
+</body>
+</html>
