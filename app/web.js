@@ -8,7 +8,7 @@
   if (window.Android) return;
   window.__petaleWeb = true;
   const LS = { data: 'petale', key: 'petale-eb-key', relay: 'petale-relay', ret: 'petale-bank-return' };
-  const DEFAULT_RELAY = '';
+  const DEFAULT_RELAY = 'https://petale-relais.charlotteniquet17.workers.dev';
   const results = {};
   let pendingImport = '', pendingReturn = '';
 
